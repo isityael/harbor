@@ -60,7 +60,7 @@ jobs:
       - name: Set up Go 1.27
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-           go-version: 1.27.4
+           go-version: 1.27.5
            cache-dependency-path: src/github.com/goharbor/harbor/src/go.sum
         id: go
       - name: Cache CI Go tools
@@ -128,7 +128,7 @@ jobs:
       - name: Set up Go 1.23
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: 1.27.4
+          go-version: 1.27.5
           cache-dependency-path: src/github.com/goharbor/harbor/src/go.sum
         id: go
       - name: setup env
@@ -191,7 +191,7 @@ jobs:
       - name: Set up Go 1.23
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: 1.27.4
+          go-version: 1.27.5
           cache-dependency-path: src/github.com/goharbor/harbor/src/go.sum
         id: go
       - name: setup env
@@ -253,7 +253,7 @@ jobs:
       - name: Set up Go 1.23
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: 1.27.4
+          go-version: 1.27.5
           cache-dependency-path: src/github.com/goharbor/harbor/src/go.sum
         id: go
       - name: setup env
@@ -313,7 +313,7 @@ jobs:
       - name: Set up Go 1.23
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: 1.27.4
+          go-version: 1.27.5
           cache-dependency-path: src/github.com/goharbor/harbor/src/go.sum
         id: go
       - name: setup env
@@ -360,7 +360,7 @@ jobs:
       - cncf-ubuntu-16-64-x86
     timeout-minutes: 100
     steps:
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26'
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

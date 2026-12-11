@@ -332,7 +332,7 @@ steps:
 
   - name: trivy-scan
     depends_on: [build-portal, build-core, build-jobservice, build-registryctl, build-exporter, build-registry, build-trivy-adapter, build-db, build-valkey, build-nginx]
-    image: "aquasec/trivy:0.76.2"
+    image: "aquasec/trivy:0.77.0"
     environment:
       TRIVY_USERNAME:
         from_secret: forgejo_public_package_username
@@ -379,7 +379,7 @@ steps:
 
   - name: cosign-sign
     depends_on: [promote-forgejo]
-    image: "dhi.io/cosign:3.1.4-debian13-dev"
+    image: "dhi.io/cosign:3.1.6-debian13-dev"
     environment:
       COSIGN_EXPERIMENTAL: "1"
       COSIGN_KEY:
