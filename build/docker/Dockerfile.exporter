@@ -3,6 +3,7 @@ ARG GO_IMAGE=dhi.io/golang:1.27.5-alpine3.24-dev
 ARG RUNTIME_IMAGE=dhi.io/alpine-base:3.24-alpine3.24
 
 FROM --platform=$BUILDPLATFORM ${GO_IMAGE} AS builder
+ENV GOMAXPROCS=2 GOFLAGS="-p=1" GOMEMLIMIT=1100MiB
 ARG GITCOMMIT=unknown
 ARG RELEASE_VERSION=dev
 ARG TARGETOS=linux

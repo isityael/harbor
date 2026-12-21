@@ -17,10 +17,10 @@ COPY src/portal /build_dir
 
 ENV NPM_CONFIG_REGISTRY=${npm_registry}
 # The release image never runs Cypress; avoid downloading its browser binary during the build.
-ENV CYPRESS_INSTALL_BINARY=0
+ENV CYPRESS_INSTALL_BINARY=0 NG_BUILD_MAX_WORKERS=1
 RUN npm ci
 RUN npm run generate-build-timestamp
-RUN node --max_old_space_size=2048 'node_modules/@angular/cli/bin/ng' build --configuration production
+RUN node --max_old_space_size=1280 'node_modules/@angular/cli/bin/ng' build --configuration production
 RUN node -e "const yaml = require('js-yaml'); const fs = require('fs'); const swagger = yaml.load(fs.readFileSync('swagger.yaml', 'utf8')); fs.writeFileSync('swagger.json', JSON.stringify(swagger));"
 
 COPY LICENSE /build_dir/dist
