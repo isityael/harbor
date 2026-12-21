@@ -9,7 +9,7 @@ DNS_VERSION=v1.1.74
 # renovate: datasource=go depName=github.com/prometheus/client_golang
 PROMETHEUS_VERSION=v1.25.0
 # renovate: datasource=go depName=golang.org/x/crypto
-X_CRYPTO_VERSION=v0.61.0
+X_CRYPTO_VERSION=v0.62.0
 # renovate: datasource=go depName=golang.org/x/net
 X_NET_VERSION=v0.65.0
 # renovate: datasource=go depName=golang.org/x/oauth2
@@ -19,7 +19,7 @@ X_SYS_VERSION=v0.51.0
 # renovate: datasource=go depName=golang.org/x/text
 X_TEXT_VERSION=v0.45.0
 # renovate: datasource=go depName=google.golang.org/api
-GOOGLE_API_VERSION=v0.318.0
+GOOGLE_API_VERSION=v0.319.0
 # renovate: datasource=go depName=google.golang.org/grpc
 GRPC_VERSION=v1.86.0
 # renovate: datasource=go depName=gopkg.in/square/go-jose.v1

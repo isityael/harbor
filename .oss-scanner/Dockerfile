@@ -1,5 +1,5 @@
 # goharbor/harbor: Go services (core, jobservice, registryctl, exporter, db migrator) and the Angular portal.
-FROM node:26.15.0-bookworm AS node
+FROM node:26.15.1-bookworm AS node
 
 FROM golang:1.27.5-bookworm
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
