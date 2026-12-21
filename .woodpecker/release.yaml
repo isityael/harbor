@@ -127,8 +127,8 @@ steps:
           password:
             from_secret: dhi_password
       build_args:
-        - "GITCOMMIT=${CI_COMMIT_SHA:0:8}"
-        - "RELEASE_VERSION=${CI_COMMIT_TAG}"
+        GITCOMMIT: "${CI_COMMIT_SHA:0:8}"
+        RELEASE_VERSION: "${CI_COMMIT_TAG}"
       provenance: "mode=max"
       buildkit_driveropt: "network=host"
 
@@ -157,8 +157,8 @@ steps:
           password:
             from_secret: dhi_password
       build_args:
-        - "GITCOMMIT=${CI_COMMIT_SHA:0:8}"
-        - "RELEASE_VERSION=${CI_COMMIT_TAG}"
+        GITCOMMIT: "${CI_COMMIT_SHA:0:8}"
+        RELEASE_VERSION: "${CI_COMMIT_TAG}"
       provenance: "mode=max"
       buildkit_driveropt: "network=host"
 
@@ -214,8 +214,8 @@ steps:
           password:
             from_secret: dhi_password
       build_args:
-        - "GITCOMMIT=${CI_COMMIT_SHA:0:8}"
-        - "RELEASE_VERSION=${CI_COMMIT_TAG}"
+        GITCOMMIT: "${CI_COMMIT_SHA:0:8}"
+        RELEASE_VERSION: "${CI_COMMIT_TAG}"
       provenance: "mode=max"
       buildkit_driveropt: "network=host"
 
@@ -298,8 +298,8 @@ steps:
           password:
             from_secret: dhi_password
       build_args:
-        - "GITCOMMIT=${CI_COMMIT_SHA:0:8}"
-        - "RELEASE_VERSION=${CI_COMMIT_TAG}"
+        GITCOMMIT: "${CI_COMMIT_SHA:0:8}"
+        RELEASE_VERSION: "${CI_COMMIT_TAG}"
       provenance: "mode=max"
       buildkit_driveropt: "network=host"
 
