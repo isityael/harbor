@@ -42,11 +42,17 @@ steps:
     depends_on: [validate-version]
     image: woodpeckerci/plugin-docker-buildx:6.1.2
     privileged: true
+    # The plugin passes the commit time as SOURCE_DATE_EPOCH, which changes the
+    # cache key of every WORKDIR on each commit. A constant keeps layers reusable.
+    # It also fixes the image creation date, so select these images by version.
+    environment: &fixed_build_time
+      SOURCE_DATE_EPOCH: "1798070400" # 2026-12-24T00:00:00Z
     settings:
       registry: git.m0sh1.cc
       repo: git.m0sh1.cc/isityael/nginx-photon
       dockerfile: build/docker/Dockerfile.nginx
       context: .
+      build_args_from_env: [SOURCE_DATE_EPOCH]
       tags: ["candidate-${CI_COMMIT_TAG}"]
       cache_from: 'type=registry\,ref=git.m0sh1.cc/isityael/nginx-photon:buildcache'
       cache_to: 'type=registry,ref=git.m0sh1.cc/isityael/nginx-photon:buildcache,mode=max,ignore-error=true'
@@ -69,11 +75,13 @@ steps:
     depends_on: [build-nginx]
     image: woodpeckerci/plugin-docker-buildx:6.1.2
     privileged: true
+    environment: *fixed_build_time
     settings:
       registry: git.m0sh1.cc
       repo: git.m0sh1.cc/isityael/harbor-portal
       dockerfile: build/docker/Dockerfile.portal
       context: .
+      build_args_from_env: [SOURCE_DATE_EPOCH]
       tags: ["candidate-${CI_COMMIT_TAG}"]
       cache_from: 'type=registry\,ref=git.m0sh1.cc/isityael/harbor-portal:buildcache'
       cache_to: 'type=registry,ref=git.m0sh1.cc/isityael/harbor-portal:buildcache,mode=max,ignore-error=true'
@@ -96,11 +104,13 @@ steps:
     depends_on: [build-portal]
     image: woodpeckerci/plugin-docker-buildx:6.1.2
     privileged: true
+    environment: *fixed_build_time
     settings:
       registry: git.m0sh1.cc
       repo: git.m0sh1.cc/isityael/harbor-core
       dockerfile: build/docker/Dockerfile.core
       context: .
+      build_args_from_env: [SOURCE_DATE_EPOCH]
       tags: ["candidate-${CI_COMMIT_TAG}"]
       cache_from: 'type=registry\,ref=git.m0sh1.cc/isityael/harbor-core:buildcache'
       cache_to: 'type=registry,ref=git.m0sh1.cc/isityael/harbor-core:buildcache,mode=max,ignore-error=true'
@@ -126,11 +136,13 @@ steps:
     depends_on: [build-core]
     image: woodpeckerci/plugin-docker-buildx:6.1.2
     privileged: true
+    environment: *fixed_build_time
     settings:
       registry: git.m0sh1.cc
       repo: git.m0sh1.cc/isityael/harbor-jobservice
       dockerfile: build/docker/Dockerfile.jobservice
       context: .
+      build_args_from_env: [SOURCE_DATE_EPOCH]
       tags: ["candidate-${CI_COMMIT_TAG}"]
       cache_from: 'type=registry\,ref=git.m0sh1.cc/isityael/harbor-jobservice:buildcache'
       cache_to: 'type=registry,ref=git.m0sh1.cc/isityael/harbor-jobservice:buildcache,mode=max,ignore-error=true'
@@ -156,11 +168,13 @@ steps:
     depends_on: [build-jobservice]
     image: woodpeckerci/plugin-docker-buildx:6.1.2
     privileged: true
+    environment: *fixed_build_time
     settings:
       registry: git.m0sh1.cc
       repo: git.m0sh1.cc/isityael/registry-photon
       dockerfile: build/docker/Dockerfile.registry
       context: .
+      build_args_from_env: [SOURCE_DATE_EPOCH]
       tags: ["candidate-${CI_COMMIT_TAG}"]
       cache_from: 'type=registry\,ref=git.m0sh1.cc/isityael/registry-photon:buildcache'
       cache_to: 'type=registry,ref=git.m0sh1.cc/isityael/registry-photon:buildcache,mode=max,ignore-error=true'
@@ -183,11 +197,13 @@ steps:
     depends_on: [build-registry]
     image: woodpeckerci/plugin-docker-buildx:6.1.2
     privileged: true
+    environment: *fixed_build_time
     settings:
       registry: git.m0sh1.cc
       repo: git.m0sh1.cc/isityael/harbor-registryctl
       dockerfile: build/docker/Dockerfile.registryctl
       context: .
+      build_args_from_env: [SOURCE_DATE_EPOCH]
       tags: ["candidate-${CI_COMMIT_TAG}"]
       cache_from: 'type=registry\,ref=git.m0sh1.cc/isityael/harbor-registryctl:buildcache'
       cache_to: 'type=registry,ref=git.m0sh1.cc/isityael/harbor-registryctl:buildcache,mode=max,ignore-error=true'
@@ -213,11 +229,13 @@ steps:
     depends_on: [build-registryctl]
     image: woodpeckerci/plugin-docker-buildx:6.1.2
     privileged: true
+    environment: *fixed_build_time
     settings:
       registry: git.m0sh1.cc
       repo: git.m0sh1.cc/isityael/harbor-db
       dockerfile: build/docker/Dockerfile.db
       context: .
+      build_args_from_env: [SOURCE_DATE_EPOCH]
       tags: ["candidate-${CI_COMMIT_TAG}"]
       cache_from: 'type=registry\,ref=git.m0sh1.cc/isityael/harbor-db:buildcache'
       cache_to: 'type=registry,ref=git.m0sh1.cc/isityael/harbor-db:buildcache,mode=max,ignore-error=true'
@@ -240,11 +258,13 @@ steps:
     depends_on: [build-db]
     image: woodpeckerci/plugin-docker-buildx:6.1.2
     privileged: true
+    environment: *fixed_build_time
     settings:
       registry: git.m0sh1.cc
       repo: git.m0sh1.cc/isityael/harbor-trivy-adapter
       dockerfile: build/docker/Dockerfile.trivy-adapter
       context: .
+      build_args_from_env: [SOURCE_DATE_EPOCH]
       tags: ["candidate-${CI_COMMIT_TAG}"]
       cache_from: 'type=registry\,ref=git.m0sh1.cc/isityael/harbor-trivy-adapter:buildcache'
       cache_to: 'type=registry,ref=git.m0sh1.cc/isityael/harbor-trivy-adapter:buildcache,mode=max,ignore-error=true'
@@ -267,11 +287,13 @@ steps:
     depends_on: [build-trivy-adapter]
     image: woodpeckerci/plugin-docker-buildx:6.1.2
     privileged: true
+    environment: *fixed_build_time
     settings:
       registry: git.m0sh1.cc
       repo: git.m0sh1.cc/isityael/harbor-exporter
       dockerfile: build/docker/Dockerfile.exporter
       context: .
+      build_args_from_env: [SOURCE_DATE_EPOCH]
       tags: ["candidate-${CI_COMMIT_TAG}"]
       cache_from: 'type=registry\,ref=git.m0sh1.cc/isityael/harbor-exporter:buildcache'
       cache_to: 'type=registry,ref=git.m0sh1.cc/isityael/harbor-exporter:buildcache,mode=max,ignore-error=true'
@@ -297,11 +319,13 @@ steps:
     depends_on: [build-exporter]
     image: woodpeckerci/plugin-docker-buildx:6.1.2
     privileged: true
+    environment: *fixed_build_time
     settings:
       registry: git.m0sh1.cc
       repo: git.m0sh1.cc/isityael/valkey-photon
       dockerfile: build/docker/Dockerfile.valkey
       context: .
+      build_args_from_env: [SOURCE_DATE_EPOCH]
       tags: ["candidate-${CI_COMMIT_TAG}"]
       cache_from: 'type=registry\,ref=git.m0sh1.cc/isityael/valkey-photon:buildcache'
       cache_to: 'type=registry,ref=git.m0sh1.cc/isityael/valkey-photon:buildcache,mode=max,ignore-error=true'
